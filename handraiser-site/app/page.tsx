@@ -1,255 +1,340 @@
-// app/page.tsx
-import Link from "next/link";
 import {
   ArrowRight,
-  CheckCircle2,
-  Clock,
-  Users,
-  TrendingUp,
+  Bot,
+  ExternalLink,
+  Linkedin,
+  PenLine,
+  Sparkles,
+  Twitter,
+  Workflow,
+  Zap,
 } from "lucide-react";
 
-const heroBackground = "/hero-background.jpg";
+const tools = [
+  { name: "Claude", color: "text-orange-400 border-orange-400/30 bg-orange-400/10" },
+  { name: "Cursor", color: "text-blue-400 border-blue-400/30 bg-blue-400/10" },
+  { name: "ChatGPT", color: "text-emerald-400 border-emerald-400/30 bg-emerald-400/10" },
+  { name: "v0", color: "text-white border-white/20 bg-white/5" },
+  { name: "Lovable", color: "text-pink-400 border-pink-400/30 bg-pink-400/10" },
+  { name: "Perplexity", color: "text-violet-400 border-violet-400/30 bg-violet-400/10" },
+  { name: "n8n", color: "text-red-400 border-red-400/30 bg-red-400/10" },
+  { name: "Make", color: "text-purple-400 border-purple-400/30 bg-purple-400/10" },
+  { name: "Zapier", color: "text-orange-300 border-orange-300/30 bg-orange-300/10" },
+  { name: "Midjourney", color: "text-cyan-400 border-cyan-400/30 bg-cyan-400/10" },
+  { name: "Notion AI", color: "text-zinc-300 border-zinc-300/30 bg-zinc-300/10" },
+  { name: "ElevenLabs", color: "text-yellow-400 border-yellow-400/30 bg-yellow-400/10" },
+];
+
+const projects = [
+  {
+    title: "AI Personal Brand Site",
+    desc: "This site. Designed, built, and deployed in a single session using Claude and Cursor. Vibe coded from zero to production.",
+    tags: ["Next.js", "Claude", "Cursor"],
+    status: "Live",
+  },
+  {
+    title: "Content Automation Pipeline",
+    desc: "End-to-end workflow that drafts, reviews, and schedules LinkedIn and X posts with AI — cutting content creation time by 80%.",
+    tags: ["n8n", "Claude API", "Zapier"],
+    status: "In use",
+  },
+  {
+    title: "Daily AI News Briefing",
+    desc: "Automated pipeline that monitors AI sources, summarises with Claude, and delivers a personal briefing every morning.",
+    tags: ["Claude API", "Perplexity", "n8n"],
+    status: "In use",
+  },
+];
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900">
-      {/* HERO */}
-      <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
-        {/* background image */}
-        <div
-          className="absolute inset-0 z-0 opacity-40"
-          style={{
-            backgroundImage: `url(${heroBackground})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        />
-        {/* white / blue gradient overlay */}
-        <div className="absolute inset-0 z-0 bg-gradient-to-b from-white/90 via-white/96 to-slate-100" />
+    <div className="pt-16">
 
-        <div className="relative z-10 container mx-auto px-4 py-16 sm:py-24">
-          <div className="max-w-4xl mx-auto text-center space-y-8">
-            <div className="inline-block">
-              <span className="text-sm sm:text-4xl font-semibold text-indigo-700 bg-indigo-50 px-4 py-2 rounded-full">
-                Welcome, I&apos;m Thierry
+      {/* ── HERO ─────────────────────────────────────────────── */}
+      <section className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 dot-grid opacity-40" />
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-violet-600/20 rounded-full blur-3xl orb-1 pointer-events-none" />
+        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-cyan-600/15 rounded-full blur-3xl orb-2 pointer-events-none" />
+
+        <div className="relative z-10 container mx-auto px-4 sm:px-6 py-20 text-center">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-300 text-sm mb-8">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Open to AI roles &amp; collaborations</span>
+          </div>
+
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight mb-6">
+            I automate everything I can.
+            <br />
+            <span className="bg-gradient-to-r from-violet-400 via-blue-400 to-cyan-400 bg-clip-text text-transparent">
+              Then I automate the automation.
+            </span>
+          </h1>
+
+          <p className="text-zinc-400 text-lg sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+            AI enthusiast, vibe coder, and automation builder. I follow every model drop, ship with
+            the latest tools, and post about it daily on{" "}
+            <span className="text-white font-medium">LinkedIn</span> and{" "}
+            <span className="text-white font-medium">X</span>.
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a
+              href="https://www.linkedin.com/in/thierry-de-belder/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm transition w-full sm:w-auto justify-center"
+            >
+              <Linkedin className="w-4 h-4" />
+              LinkedIn
+            </a>
+            <a
+              href="https://x.com/Thierry_DeBe"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white font-medium text-sm transition w-full sm:w-auto justify-center border border-white/10"
+            >
+              <Twitter className="w-4 h-4" />
+              X (Twitter)
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cyan-500 hover:bg-cyan-400 text-zinc-950 font-semibold text-sm transition w-full sm:w-auto justify-center"
+            >
+              Get in touch
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ── PILLARS ──────────────────────────────────────────── */}
+      <section className="py-20 sm:py-28 border-t border-white/10">
+        <div className="container mx-auto px-4 sm:px-6">
+          <div className="text-center mb-14">
+            <p className="text-cyan-400 text-sm font-medium uppercase tracking-widest mb-3">
+              What I&apos;m about
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold">Three things I do every day</h2>
+          </div>
+
+          <div className="grid sm:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-6 hover:border-violet-500/40 hover:bg-violet-500/5 transition group">
+              <div className="w-11 h-11 rounded-xl bg-violet-500/20 flex items-center justify-center mb-5 group-hover:bg-violet-500/30 transition">
+                <Bot className="w-5 h-5 text-violet-400" />
+              </div>
+              <h3 className="font-semibold text-lg text-white mb-2">Vibe Coding with AI</h3>
+              <p className="text-zinc-400 text-sm leading-relaxed">
+                Building real products with Claude, Cursor, v0, and Lovable. From idea to deployed
+                app with zero friction — shipping fast, learning faster.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-6 hover:border-cyan-500/40 hover:bg-cyan-500/5 transition group">
+              <div className="w-11 h-11 rounded-xl bg-cyan-500/20 flex items-center justify-center mb-5 group-hover:bg-cyan-500/30 transition">
+                <Workflow className="w-5 h-5 text-cyan-400" />
+              </div>
+              <h3 className="font-semibold text-lg text-white mb-2">AI Automation</h3>
+              <p className="text-zinc-400 text-sm leading-relaxed">
+                Workflows, agents, and pipelines with n8n, Make, and Zapier. If it&apos;s
+                repetitive, I&apos;m automating it — then using the time saved to automate more.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-6 hover:border-blue-500/40 hover:bg-blue-500/5 transition group">
+              <div className="w-11 h-11 rounded-xl bg-blue-500/20 flex items-center justify-center mb-5 group-hover:bg-blue-500/30 transition">
+                <PenLine className="w-5 h-5 text-blue-400" />
+              </div>
+              <h3 className="font-semibold text-lg text-white mb-2">AI Content &amp; Trends</h3>
+              <p className="text-zinc-400 text-sm leading-relaxed">
+                Daily posts on LinkedIn and X covering the latest models, tools, and real
+                experiments. Tracking what matters and sharing what actually works.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── AI STACK ─────────────────────────────────────────── */}
+      <section className="py-20 sm:py-28 border-t border-white/10 bg-white/[0.02]">
+        <div className="container mx-auto px-4 sm:px-6">
+          <div className="text-center mb-12">
+            <p className="text-cyan-400 text-sm font-medium uppercase tracking-widest mb-3">
+              Tools
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold">My AI stack</h2>
+            <p className="text-zinc-400 mt-3 max-w-sm mx-auto text-sm">
+              The tools I actually use. Daily.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-3 max-w-3xl mx-auto">
+            {tools.map((tool) => (
+              <span
+                key={tool.name}
+                className={`px-4 py-2 rounded-full border text-sm font-medium ${tool.color}`}
+              >
+                {tool.name}
               </span>
-            </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
-              I help coaches and consultants {" "}
-              <span className="text-indigo-500">generate buyers daily</span>{" "} <br/>with a
-              <span className="text-indigo-600"> simple Daily Buyer Funnel</span> <br/>{" "}
-            </h1>
-
-            <p className="font-bold text-lg sm:text-xl md:text-xl text-slate-600 max-w-2xl mx-auto">
-              A dead-simple daily system that turns strangers into buyers using {" "}
-              <span className="text-indigo-600">one piece of content, one email, and one offer per day.</span> <br/>{" "}
-              <span className="text-blue-400">No overwhelm. No complex funnels. Just consistent revenue.</span> 
-              <br/>
+      {/* ── SOCIAL ───────────────────────────────────────────── */}
+      <section className="py-20 sm:py-28 border-t border-white/10">
+        <div className="container mx-auto px-4 sm:px-6">
+          <div className="text-center mb-12">
+            <p className="text-cyan-400 text-sm font-medium uppercase tracking-widest mb-3">
+              Find me online
             </p>
+            <h2 className="text-3xl sm:text-4xl font-bold">I post about AI daily</h2>
+            <p className="text-zinc-400 mt-3 max-w-md mx-auto text-sm">
+              Tips, tools, experiments, and takes — all on LinkedIn and X.
+            </p>
+          </div>
 
-            {/* CTA buttons */}
-            <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
-              <Link
-                href="/handraiser-starter-pack"
-                className="inline-flex items-center justify-center rounded-full bg-indigo-600 px-6 py-2.5 text-sm sm:text-base font-medium text-white shadow-md hover:bg-indigo-500 transition w-full sm:w-auto"
-              >
-                Get the Daily Buyer Funnel Starter Pack (Free)
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-              <Link
-                href="/offers/handraiser-post-swipe-file"
-                className="inline-flex items-center justify-center rounded-full bg-amber-400 px-6 py-2.5 text-sm sm:text-lg font-medium text-slate-950 hover:bg-amber-300 transition w-full sm:w-auto"
-              >
-                Or jump straight into the Daily Buyer OS →
-              </Link>
-            </div>
+          <div className="grid sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
+            <a
+              href="https://www.linkedin.com/in/thierry-de-belder/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative rounded-2xl border border-white/10 bg-white/5 p-8 hover:border-blue-500/40 hover:bg-blue-500/5 transition overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 w-40 h-40 bg-blue-600/10 rounded-full blur-2xl group-hover:bg-blue-600/20 transition pointer-events-none" />
+              <Linkedin className="w-8 h-8 text-blue-400 mb-4" />
+              <h3 className="text-xl font-semibold text-white mb-2">LinkedIn</h3>
+              <p className="text-zinc-400 text-sm mb-5 leading-relaxed">
+                Professional insights, AI tool breakdowns, and automation case studies.
+              </p>
+              <span className="inline-flex items-center text-blue-400 text-sm font-medium gap-1.5">
+                Follow <ExternalLink className="w-3.5 h-3.5" />
+              </span>
+            </a>
 
-            {/* hero trust row */}
-            <div className="flex flex-wrap justify-center gap-4 pt-6 text-xs sm:text-sm text-slate-600">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                <span>No cold calling</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                <span>No DM spam</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                <span>Simple, daily system</span>
-              </div>
-            </div>
+            <a
+              href="https://x.com/Thierry_DeBe"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative rounded-2xl border border-white/10 bg-white/5 p-8 hover:border-zinc-500/40 hover:bg-white/10 transition overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 w-40 h-40 bg-white/5 rounded-full blur-2xl group-hover:bg-white/10 transition pointer-events-none" />
+              <Twitter className="w-8 h-8 text-white mb-4" />
+              <h3 className="text-xl font-semibold text-white mb-2">X (Twitter)</h3>
+              <p className="text-zinc-400 text-sm mb-5 leading-relaxed">
+                Hot takes on AI, real-time model reactions, and quick automation wins.
+              </p>
+              <span className="inline-flex items-center text-zinc-300 text-sm font-medium gap-1.5">
+                Follow <ExternalLink className="w-3.5 h-3.5" />
+              </span>
+            </a>
           </div>
         </div>
       </section>
 
-      {/* 3 PILLARS SECTION (original section, adapted to light theme) */}
-      <section className="bg-slate-300 border-y border-slate-200">
-        <div className="container mx-auto px-4 py-10 sm:py-14">
-          <div className="grid gap-6 sm:grid-cols-3">
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm">
-              <h2 className="text-2xl font-semibold mb-2 text-slate-900">
-                Signal Content
-              </h2>
-              <p className="text-2xl text-slate-600">
-                Stop posting generic content nobody cares about.
-Learn how to post buyer-triggering content that attracts the exact people who want to pay you - not the freeloaders.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm">
-              <h2 className="text-2xl font-semibold mb-2 text-slate-900">
-                Handraisers
-              </h2>
-              <p className="text-2xl text-slate-600">
-                Turn views into real buyers.
-  Handraisers are pre-sold leads who raise their hand for what you offer - making sales calls shorter, easier, and predictable.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm">
-              <h2 className="text-2xl font-semibold mb-2 text-slate-900">
-                Daily Builder OS
-              </h2>
-              <p className="text-2xl text-slate-600">
-                A simple operating system:
-<br/>1 Post. 1 Email. 1 Offer. Daily.
-This creates a rhythm that compounds into consistent revenue.
-              </p>
-            </div>
+      {/* ── PROJECTS ─────────────────────────────────────────── */}
+      <section className="py-20 sm:py-28 border-t border-white/10 bg-white/[0.02]">
+        <div className="container mx-auto px-4 sm:px-6">
+          <div className="text-center mb-12">
+            <p className="text-cyan-400 text-sm font-medium uppercase tracking-widest mb-3">
+              Work
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold">Things I built with AI</h2>
+            <p className="text-zinc-400 mt-3 text-sm">Shipping with AI is my default mode.</p>
+          </div>
+
+          <div className="grid sm:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            {projects.map((project) => (
+              <div
+                key={project.title}
+                className="rounded-2xl border border-white/10 bg-white/5 p-6 flex flex-col hover:border-white/20 transition"
+              >
+                <div className="mb-4">
+                  <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/20">
+                    {project.status}
+                  </span>
+                </div>
+                <h3 className="font-semibold text-white text-lg mb-2">{project.title}</h3>
+                <p className="text-zinc-400 text-sm leading-relaxed flex-1 mb-5">{project.desc}</p>
+                <div className="flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-400 border border-white/10"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* WHO THIS IS FOR */}
-      <section className="container mx-auto px-4 py-12 sm:py-16">
-  <div className="max-w-3xl mx-auto space-y-4 text-center">
-    <h2 className="text-base sm:text-4xl font-semibold text-slate-900">
-      Who this is for
-    </h2>
+      {/* ── CTA / CONTACT ────────────────────────────────────── */}
+      <section id="contact" className="py-20 sm:py-28 border-t border-white/10">
+        <div className="container mx-auto px-4 sm:px-6">
+          <div className="max-w-2xl mx-auto text-center">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-sm mb-8">
+              <Zap className="w-3.5 h-3.5" />
+              <span>Open to AI roles &amp; consulting</span>
+            </div>
 
-    <p className="font-bold text-sm sm:text-2xl text-slate-700">
-      You&apos;re a coach or consultant who&apos;s tired of:
-    </p>
-
-    <ul className=" text-sm sm:text-xl text-slate-700 space-y-1.5 sm:space-y-1 text-left mx-auto max-w-[320px] sm:max-w-[500px]">
-      <li>✅ Posting content that gets crickets</li>
-      <li>✅ Dead Facebook groups and zero engagement</li>
-      <li>✅ Cold DMs that make you feel desperate</li>
-      <li>✅ Low-quality leads who don’t buy</li>
-      <li>✅ Up-and-down months with no predictability</li>
-    </ul>
-          <br />
-    <p className="font-bold text-sm sm:text-2xl text-slate-700">
-      What you want instead is:
-          </p>
-          <ul className=" text-sm sm:text-xl text-slate-700 space-y-1.5 sm:space-y-1 text-left mx-auto max-w-[320px] sm:max-w-[500px]">
-      <li>➡️ A predictable flow of handraisers</li>
-      <li>➡️ A simple system you can run in under 1 hour/day</li>
-      <li>➡️ A business that grows whether you “feel motivated” or not</li>
-    </ul>
-  </div>
-</section>
-
-      {/* PROBLEM SECTION (Lovable style) */}
-      <section className="bg-slate-300 py-16 sm:py-20">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center space-y-4 sm:space-y-6">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900">
-              Tired of the endless hustle?
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-5 leading-tight">
+              Building something with AI?
+              <br />
+              <span className="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">
+                Let&apos;s talk.
+              </span>
             </h2>
-            <p className="text-sm sm:text-base md:text-lg text-slate-700">
-              Most coaches don’t have a marketing problem.
-              <br/>They have a consistency and predictability problem.
+
+            <p className="text-zinc-400 text-lg mb-10 leading-relaxed">
+              Whether you&apos;re hiring, building an AI-powered product, or just want to nerd out
+              about the latest models — I&apos;m always open to a conversation.
             </p>
-            <p className="font-bold text-sm sm:text-2xl text-slate-700">
-        Here&apos;s what&apos;s actually killing your business:
-          </p>
-          </div>
 
-          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto mt-10 sm:mt-14">
-            <div className="rounded-2xl border border-rose-100 bg-white p-6 text-center space-y-3 shadow-sm">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 mx-auto bg-rose-50 rounded-full flex items-center justify-center">
-                <Clock className="w-10 h-10 text-rose-500" />
-              </div>
-              <h3 className="text-lg font-semibold text-slate-900">
-                Time Wasted
-              </h3>
-              <p className="text-sm sm:text-base text-slate-600">
-                Posting random content hoping it magically “works.”
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-rose-100 bg-white p-6 text-center space-y-3 shadow-sm">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 mx-auto bg-rose-50 rounded-full flex items-center justify-center">
-                <Users className="w-10 h-10 text-rose-500" />
-              </div>
-              <h3 className="text-lg font-semibold text-slate-900">
-                Low-Quality Leads
-              </h3>
-              <p className="text-sm sm:text-base text-slate-600">
-                Attracting people who want free advice, not transformation.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-rose-100 bg-white p-6 text-center space-y-3 shadow-sm">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 mx-auto bg-rose-50 rounded-full flex items-center justify-center">
-                <TrendingUp className="w-10 h-10 text-rose-500" />
-              </div>
-              <h3 className="text-lg font-semibold text-slate-900">
-                Inconsistent Income
-              </h3>
-              <p className="text-sm sm:text-base text-slate-600">
-                Some weeks you’re up. Most weeks you’re down.
-<br/>That’s not a business - that’s emotional gambling.
-              </p>
-            </div>
+            <a
+              href="https://www.linkedin.com/in/thierry-de-belder/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-cyan-500 hover:bg-cyan-400 text-zinc-950 font-semibold text-base transition"
+            >
+              <Linkedin className="w-4 h-4" />
+              Message me on LinkedIn
+            </a>
+            <p className="mt-5 text-zinc-500 text-sm">
+              or email: thierrydebelder (at) gmail (dot) com
+            </p>
           </div>
         </div>
       </section>
 
-      {/* CTA SECTION (Blue block style - light theme) */}
-      <section className="py-16 sm:py-20 bg-indigo-600 text-white">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center space-y-6">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold">
-              Ready to start getting handraisers every week?
-            </h2>
-            <p className="text-sm sm:text-base md:text-xl">
-              Start with the Daily Buyer Funnel Starter Pack -
-your first steps to building Signal Content, generating Handraisers, and installing the Daily Buyer OS.
-
-It’s free.
-And it’ll show you exactly how to get your first handraisers this week.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-6 justify-center">
-              <Link
-                href="/handraiser-starter-pack"
-                className="inline-flex items-center justify-center rounded-full bg-slate-950 px-6 py-2.5 text-sm sm:text-base font-medium text-amber-300 hover:bg-slate-900 transition w-full sm:w-auto"
-              >
-                Get the FREE Starter Pack
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-              <Link
-                href="/offers/handraiser-post-swipe-file"
-                className="inline-flex items-center justify-center rounded-full border border-slate-500/50 bg-amber-600 px-6 py-2.5 text-sm sm:text-base font-medium hover:bg-slate-950/10 transition w-full sm:w-auto"
-              >
-                Upgrade to the Daily Buyer OS →
-              </Link>
-            </div>
+      {/* ── FOOTER ───────────────────────────────────────────── */}
+      <footer className="py-8 border-t border-white/10">
+        <div className="container mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-zinc-500">
+          <span>© {new Date().getFullYear()} Thierry De Belder</span>
+          <div className="flex items-center gap-4">
+            <a
+              href="https://www.linkedin.com/in/thierry-de-belder/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition"
+              aria-label="LinkedIn"
+            >
+              <Linkedin className="w-4 h-4" />
+            </a>
+            <a
+              href="https://x.com/Thierry_DeBe"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition"
+              aria-label="X (Twitter)"
+            >
+              <Twitter className="w-4 h-4" />
+            </a>
           </div>
-        </div>
-      </section>
-
-      {/* FOOTER */}
-      <footer className="py-10 bg-slate-100 border-t border-slate-200">
-        <div className="container mx-auto px-4 text-center text-xs sm:text-sm text-slate-500 space-y-1">
-          <p className="text-xl font-bold text-slate-700">
-            The Magnetic Funnel System
-          </p>
-          <p>A simple daily system that attracts buyers, builds trust, and generates sales - predictably.</p>
-          <p>© {new Date().getFullYear()} All rights reserved.</p>
         </div>
       </footer>
-    </main>
+    </div>
   );
 }
